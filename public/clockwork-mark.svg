@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-label="Clockwork">
+  <path d="M 51.4 19.35 A 23.2 23.2 0 1 0 51.4 44.65" stroke="#F97316" stroke-width="6.4"/>
+  <path d="M 30.95 18.1 L 31.9 32.0 L 46.4 25.4" stroke="#F8FAFC" stroke-width="4.4" stroke-linejoin="bevel"/>
+  <circle cx="31.9" cy="32" r="3.1" fill="#F97316"/>
+</svg>

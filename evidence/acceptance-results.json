@@ -1,0 +1,1148 @@
+{
+  "1": {
+    "id": 1,
+    "objective": "Normal daytime shift",
+    "procedure": "Clock in 08:15 and out 17:45 on 23 November 2026.",
+    "expected": [
+      570,
+      60,
+      510
+    ],
+    "actual": [
+      570,
+      60,
+      510
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "2": {
+    "id": 2,
+    "objective": "Eight-hour shift",
+    "procedure": "Start 08:00 Monday and finish 16:00.",
+    "expected": [
+      480,
+      60,
+      420
+    ],
+    "actual": [
+      480,
+      60,
+      420
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "3": {
+    "id": 3,
+    "objective": "Twelve-hour shift",
+    "procedure": "Start 06:00 Monday and finish 18:00.",
+    "expected": [
+      720,
+      60,
+      660
+    ],
+    "actual": [
+      720,
+      60,
+      660
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "4": {
+    "id": 4,
+    "objective": "Overnight shift",
+    "procedure": "Start Monday 18:00 and finish Tuesday 06:00; read both dates.",
+    "expected": [
+      [
+        720,
+        60,
+        660
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "actual": [
+      [
+        720,
+        60,
+        660
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "5": {
+    "id": 5,
+    "objective": "Split shifts",
+    "procedure": "Record 06:00–10:00 and 18:00–02:00 next day on Monday.",
+    "expected": [
+      720,
+      60,
+      660
+    ],
+    "actual": [
+      720,
+      60,
+      660
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "6": {
+    "id": 6,
+    "objective": "Multiple sessions on one working date",
+    "procedure": "Assign 06:00–07:15, 10:15–13:15 and 14:00–16:45 to Monday.",
+    "expected": [
+      3,
+      420,
+      60,
+      360
+    ],
+    "actual": [
+      3,
+      420,
+      60,
+      360
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "7": {
+    "id": 7,
+    "objective": "Overnight Sunday into next reporting week",
+    "procedure": "Start Sunday 29 November 18:00 and finish Monday 30 November 06:00. Read both weeks.",
+    "expected": [
+      660,
+      0
+    ],
+    "actual": [
+      660,
+      0
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "11": {
+    "id": 11,
+    "objective": "Duplicate clock-in prevention",
+    "procedure": "Send a second start two minutes after a running start; confirm one open session.",
+    "expected": [
+      true,
+      1
+    ],
+    "actual": [
+      true,
+      1
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "12": {
+    "id": 12,
+    "objective": "Overlapping sessions",
+    "procedure": "Create 08:00–12:00. Try 11:00–13:00, an incomplete 09:00 start and an adjoining 12:00–13:00 shift.",
+    "expected": [
+      true,
+      true,
+      2
+    ],
+    "actual": [
+      true,
+      true,
+      2
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "13": {
+    "id": 13,
+    "objective": "Actual elapsed gross minutes",
+    "procedure": "Combine two valid sub-minute sessions of 40.5 s and 50.25 s; retain input milliseconds and round once.",
+    "expected": [
+      1,
+      1,
+      0,
+      "2026-11-23T08:00:00.250Z"
+    ],
+    "actual": [
+      1,
+      1,
+      0,
+      "2026-11-23T08:00:00.250Z"
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "14": {
+    "id": 14,
+    "objective": "One daily commuting deduction",
+    "procedure": "Record two six-hour sessions on Monday and another six-hour session on Tuesday.",
+    "expected": [
+      60,
+      60,
+      120
+    ],
+    "actual": [
+      60,
+      60,
+      120
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "15": {
+    "id": 15,
+    "objective": "One deduction across midnight",
+    "procedure": "For Monday 18:00–Tuesday 06:00 inspect daily deductions.",
+    "expected": [
+      60,
+      0
+    ],
+    "actual": [
+      60,
+      0
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "16": {
+    "id": 16,
+    "objective": "One deduction across split shifts",
+    "procedure": "Inspect Monday 06:00–10:00 + 18:00–02:00 and its whole week.",
+    "expected": [
+      60,
+      60
+    ],
+    "actual": [
+      60,
+      60
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "17": {
+    "id": 17,
+    "objective": "No negative hours",
+    "procedure": "Record a 20-minute shift and compare the following empty day.",
+    "expected": [
+      [
+        20,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "actual": [
+      [
+        20,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "18": {
+    "id": 18,
+    "objective": "Manual travel adjustment",
+    "procedure": "Set the deduction for Monday’s 12-hour shift to 30 minutes, then clear the override.",
+    "expected": [
+      [
+        720,
+        30,
+        690
+      ],
+      [
+        720,
+        60,
+        660
+      ]
+    ],
+    "actual": [
+      [
+        720,
+        30,
+        690
+      ],
+      [
+        720,
+        60,
+        660
+      ]
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "19": {
+    "id": 19,
+    "objective": "Weekly overtime threshold and rate",
+    "procedure": "Record five 12-hour days; compare gross, travel, claim, basic, overtime and estimated gross overtime pay.",
+    "expected": [
+      3600,
+      300,
+      3300,
+      2400,
+      900,
+      346.15
+    ],
+    "actual": [
+      3600,
+      300,
+      3300,
+      2400,
+      900,
+      346.15
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "20": {
+    "id": 20,
+    "objective": "Night allowance",
+    "procedure": "Record four accommodation nights, including one day without work, and a separate overnight shift. Compare counts and amount.",
+    "expected": [
+      4,
+      80,
+      false
+    ],
+    "actual": [
+      4,
+      80,
+      false
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "21": {
+    "id": 21,
+    "objective": "Duplicate night prevention",
+    "procedure": "Submit Yes twice for the same date; then remove it by audited amendment.",
+    "expected": [
+      true,
+      1,
+      20,
+      0
+    ],
+    "actual": [
+      true,
+      1,
+      20,
+      0
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "22": {
+    "id": 22,
+    "objective": "UK clock changes",
+    "procedure": "Resolve 2026 spring gap and autumn repeated hour, then measure 00:30–03:30 local across each change.",
+    "expected": [
+      0,
+      [
+        "2026-10-25T00:15:00.000Z",
+        "2026-10-25T01:15:00.000Z"
+      ],
+      [
+        120,
+        240
+      ]
+    ],
+    "actual": [
+      0,
+      [
+        "2026-10-25T00:15:00.000Z",
+        "2026-10-25T01:15:00.000Z"
+      ],
+      [
+        120,
+        240
+      ]
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "23": {
+    "id": 23,
+    "objective": "Historical rates after approval",
+    "procedure": "Approve a Monday week, then backdate revised salary/travel/night rates and examine the archived and following week.",
+    "expected": [
+      32000,
+      60,
+      20,
+      40000,
+      30,
+      25
+    ],
+    "actual": [
+      32000,
+      60,
+      20,
+      40000,
+      30,
+      25
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "24": {
+    "id": 24,
+    "objective": "Forgotten clock-in",
+    "procedure": "Create finish-only 17:00; correct to 08:00–17:00 and check the previous empty start.",
+    "expected": [
+      null,
+      "complete",
+      540,
+      60,
+      480
+    ],
+    "actual": [
+      null,
+      "complete",
+      540,
+      60,
+      480
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "25": {
+    "id": 25,
+    "objective": "Forgotten clock-out",
+    "procedure": "Leave 08:00 open, correct with 18:00 and verify active status clears.",
+    "expected": [
+      false,
+      600,
+      60,
+      540
+    ],
+    "actual": [
+      false,
+      600,
+      60,
+      540
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "26": {
+    "id": 26,
+    "objective": "Entirely missed working session",
+    "procedure": "Enter a complete 07:30–11:45 shift for Monday with reason.",
+    "expected": [
+      1,
+      255,
+      60,
+      195
+    ],
+    "actual": [
+      1,
+      255,
+      60,
+      195
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "27": {
+    "id": 27,
+    "objective": "Incorrect timestamp correction",
+    "procedure": "Change a 07:30 start to 06:30 on a shift ending at 11:45 and inspect the original timestamp.",
+    "expected": [
+      "2026-11-23T07:30:00.000Z",
+      "2026-11-23T06:30:00.000Z",
+      315,
+      60,
+      255
+    ],
+    "actual": [
+      "2026-11-23T07:30:00.000Z",
+      "2026-11-23T06:30:00.000Z",
+      315,
+      60,
+      255
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "28": {
+    "id": 28,
+    "objective": "Reassign a historical working session",
+    "procedure": "Reassign Sunday 18:00–Monday 06:00 from Sunday to the following Monday.",
+    "expected": [
+      0,
+      660,
+      1
+    ],
+    "actual": [
+      0,
+      660,
+      1
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "29": {
+    "id": 29,
+    "objective": "Overnight correction",
+    "procedure": "Amend 18:00–06:00 to finish at 06:30 next day.",
+    "expected": [
+      750,
+      60,
+      690,
+      "06:30 overnight"
+    ],
+    "actual": [
+      750,
+      60,
+      690,
+      "06:30 overnight"
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "30": {
+    "id": 30,
+    "objective": "Split-shift correction",
+    "procedure": "In 06:00–10:00 + 18:00–02:00 amend the first finish to 11:00.",
+    "expected": [
+      780,
+      60,
+      720,
+      2
+    ],
+    "actual": [
+      780,
+      60,
+      720,
+      2
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "31": {
+    "id": 31,
+    "objective": "Accidental clock-in and accidental clock-out",
+    "procedure": "Void an accidental start; separately reopen an erroneously closed genuine shift while preserving its original finish.",
+    "expected": [
+      false,
+      "void",
+      0,
+      true,
+      "2026-11-24T16:00:00.000Z"
+    ],
+    "actual": [
+      false,
+      "void",
+      0,
+      true,
+      "2026-11-24T16:00:00.000Z"
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "32": {
+    "id": 32,
+    "objective": "Rollback prior valid version",
+    "procedure": "Reduce first day by 3h then restore original finish time.",
+    "expected": [
+      "2026-11-23T18:00:00.000Z",
+      5
+    ],
+    "actual": [
+      "2026-11-23T18:00:00.000Z",
+      5
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "33": {
+    "id": 33,
+    "objective": "Amendment history retained",
+    "procedure": "Inspect the original, amended and restored versions, sequence pointers and restoration reason.",
+    "expected": [
+      true,
+      true,
+      true,
+      "Restore verified finish",
+      "2026-11-23T15:00:00.000Z",
+      "2026-11-23T18:00:00.000Z"
+    ],
+    "actual": [
+      true,
+      true,
+      true,
+      "Restore verified finish",
+      "2026-11-23T15:00:00.000Z",
+      "2026-11-23T18:00:00.000Z"
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "34": {
+    "id": 34,
+    "objective": "Recalculation after amendment",
+    "procedure": "Shorten one of five 12h shifts to 9h; inspect day, week, overtime and pay.",
+    "expected": [
+      480,
+      3120,
+      720,
+      276.92
+    ],
+    "actual": [
+      480,
+      3120,
+      720,
+      276.92
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "35": {
+    "id": 35,
+    "objective": "Recalculation after rollback",
+    "procedure": "Restore the previous shift and recompute daily, weekly claim, overtime and pay.",
+    "expected": [
+      660,
+      3300,
+      900,
+      346.15
+    ],
+    "actual": [
+      660,
+      3300,
+      900,
+      346.15
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "36": {
+    "id": 36,
+    "objective": "Revised timesheet after historical amendment",
+    "procedure": "Approve v1, amend an archived finish from 18:00 to 17:00; inspect revised preview and archive v2.",
+    "expected": [
+      2,
+      "10:00",
+      2,
+      "11:00",
+      "10:00"
+    ],
+    "actual": [
+      2,
+      "10:00",
+      2,
+      "11:00",
+      "10:00"
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "37": {
+    "id": 37,
+    "objective": "Accurate employer fields",
+    "procedure": "Populate the seven rows for Monday 06:00–18:00, with unused working fields blank Tuesday.",
+    "expected": [
+      [
+        "Mon",
+        "23/11",
+        "06:00",
+        "18:00",
+        "12:00",
+        "01:00",
+        "11:00",
+        "No",
+        "Fixture Site A"
+      ],
+      [
+        "Tue",
+        "24/11",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "actual": [
+      [
+        "Mon",
+        "23/11",
+        "06:00",
+        "18:00",
+        "12:00",
+        "01:00",
+        "11:00",
+        "No",
+        "Fixture Site A"
+      ],
+      [
+        "Tue",
+        "24/11",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "38": {
+    "id": 38,
+    "objective": "Reporting dates",
+    "procedure": "Pass midweek 25 November, select its Monday and inspect all seven dates.",
+    "expected": [
+      "23/11/2026",
+      "29/11/2026",
+      [
+        "23/11",
+        "24/11",
+        "25/11",
+        "26/11",
+        "27/11",
+        "28/11",
+        "29/11"
+      ]
+    ],
+    "actual": [
+      "23/11/2026",
+      "29/11/2026",
+      [
+        "23/11",
+        "24/11",
+        "25/11",
+        "26/11",
+        "27/11",
+        "28/11",
+        "29/11"
+      ]
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "39": {
+    "id": 39,
+    "objective": "Overnight finish representation",
+    "procedure": "Generate form for Monday 18:00–Tuesday 06:00.",
+    "expected": [
+      [
+        "18:00"
+      ],
+      [
+        "06:00 overnight"
+      ],
+      "11:00",
+      ""
+    ],
+    "actual": [
+      [
+        "18:00"
+      ],
+      [
+        "06:00 overnight"
+      ],
+      "11:00",
+      ""
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "40": {
+    "id": 40,
+    "objective": "Split-shift representation",
+    "procedure": "Read paired start/finish cells of 06:00–10:00 and 18:00–02:00.",
+    "expected": [
+      [
+        "06:00",
+        "18:00"
+      ],
+      [
+        "10:00",
+        "02:00 overnight"
+      ],
+      "12:00",
+      "11:00"
+    ],
+    "actual": [
+      [
+        "06:00",
+        "18:00"
+      ],
+      [
+        "10:00",
+        "02:00 overnight"
+      ],
+      "12:00",
+      "11:00"
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "41": {
+    "id": 41,
+    "objective": "Timesheet night entries",
+    "procedure": "Record Monday working, Tuesday working and away, Wednesday accommodation only, Thursday unused.",
+    "expected": [
+      "No",
+      "Yes",
+      "Yes",
+      ""
+    ],
+    "actual": [
+      "No",
+      "Yes",
+      "Yes",
+      ""
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "42": {
+    "id": 42,
+    "objective": "Multiple sites and preserved details",
+    "procedure": "Change active site at 11:00, finish at 15:00, rename/archive first site. Compare historical names and durations.",
+    "expected": [
+      [
+        "Fixture Site A",
+        "Fixture Site B"
+      ],
+      "Fixture Site A",
+      "Edited site",
+      420,
+      60,
+      360
+    ],
+    "actual": [
+      [
+        "Fixture Site A",
+        "Fixture Site B"
+      ],
+      "Fixture Site A",
+      "Edited site",
+      420,
+      60,
+      360
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "43": {
+    "id": 43,
+    "objective": "Vehicle and mileage approval gate",
+    "procedure": "Use an unconfirmed vehicle, add mileage, then confirm registration before approval.",
+    "expected": [
+      true,
+      true,
+      false,
+      "QA11 AAA",
+      "12345"
+    ],
+    "actual": [
+      true,
+      true,
+      false,
+      "QA11 AAA",
+      "12345"
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "48": {
+    "id": 48,
+    "objective": "Archived approved timesheet",
+    "procedure": "Approve week of 23 November and compare PDF bytes with independently regenerated frozen form.",
+    "expected": [
+      1,
+      1,
+      true,
+      true
+    ],
+    "actual": [
+      1,
+      1,
+      true,
+      true
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "49": {
+    "id": 49,
+    "objective": "Immutable archived revision",
+    "procedure": "Download first archive bytes, approve amended v2 and compare both saved versions.",
+    "expected": [
+      true,
+      true,
+      2
+    ],
+    "actual": [
+      true,
+      true,
+      2
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "50": {
+    "id": 50,
+    "objective": "Persistent database between sessions",
+    "procedure": "Stop Miniflare, restart it on the same disk and read the journal in a new client.",
+    "expected": [
+      "b758a05d-607f-4547-b3e6-494601a36116",
+      "2026-11-23T08:00:00.000Z"
+    ],
+    "actual": [
+      "b758a05d-607f-4547-b3e6-494601a36116",
+      "2026-11-23T08:00:00.000Z"
+    ],
+    "status": "Passed",
+    "evidence": "Worker request handler and isolated Miniflare D1; local database on disk",
+    "outstanding": ""
+  },
+  "51": {
+    "id": 51,
+    "objective": "Offline clocking in an open session",
+    "procedure": "Go offline, clock in and out, read durable queue and confirm server still has zero work. Reconnect.",
+    "expected": [
+      2,
+      0,
+      "pending",
+      "pending",
+      0,
+      480
+    ],
+    "actual": [
+      2,
+      0,
+      "pending",
+      "pending",
+      0,
+      480
+    ],
+    "status": "Passed",
+    "evidence": "Real Client and local D1; network switch and durable-store adapter in test. Browser IndexedDB tested separately.",
+    "outstanding": ""
+  },
+  "52": {
+    "id": 52,
+    "objective": "Retry without duplicate records",
+    "procedure": "Replay identical command after losing its acknowledgement. Race two independent clock-ins at the same revision.",
+    "expected": [
+      true,
+      1,
+      1,
+      1
+    ],
+    "actual": [
+      true,
+      1,
+      1,
+      1
+    ],
+    "status": "Passed",
+    "evidence": "Worker request handler and isolated Miniflare D1; local database on disk",
+    "outstanding": ""
+  },
+  "53": {
+    "id": 53,
+    "objective": "Cross-device access and conflict detection",
+    "procedure": "Read A’s running session from B. B finishes, then A refreshes. Submit a stale editor version.",
+    "expected": [
+      "b758a05d-607f-4547-b3e6-494601a36116",
+      true,
+      480,
+      true
+    ],
+    "actual": [
+      "b758a05d-607f-4547-b3e6-494601a36116",
+      true,
+      480,
+      true
+    ],
+    "status": "Passed",
+    "evidence": "Two independent client instances and local D1; separate physical devices remain for owner review.",
+    "outstanding": ""
+  },
+  "54": {
+    "id": 54,
+    "objective": "Independent data export",
+    "procedure": "Export a synthetic approved archive to JSON and CSV. Inspect original instants, record changes and archived PDF payloads.",
+    "expected": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "actual": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "55": {
+    "id": 55,
+    "objective": "Validate backup and audit chain",
+    "procedure": "Change a recorded value. Repeat with edited history and recomputed checksum. Confirm both are rejected.",
+    "expected": [
+      true,
+      true,
+      true
+    ],
+    "actual": [
+      true,
+      true,
+      true
+    ],
+    "status": "Passed",
+    "evidence": "actual model functions; isolated in-memory synthetic ledger",
+    "outstanding": ""
+  },
+  "56": {
+    "id": 56,
+    "objective": "Restore validated backup",
+    "procedure": "Preview recovered record counts in a new fixture owner. Confirm restore, replay audit and retry same backup.",
+    "expected": [
+      1,
+      true,
+      480,
+      true
+    ],
+    "actual": [
+      1,
+      true,
+      480,
+      true
+    ],
+    "status": "Passed",
+    "evidence": "Worker request handler and isolated Miniflare D1; local database on disk",
+    "outstanding": ""
+  },
+  "57": {
+    "id": 57,
+    "objective": "Unauthorised access prevention",
+    "procedure": "Call the read endpoint without identity, with another authenticated fixture account, and submit a foreign-origin write.",
+    "expected": [
+      401,
+      403,
+      403
+    ],
+    "actual": [
+      401,
+      403,
+      403
+    ],
+    "status": "Passed",
+    "evidence": "Worker request handler and isolated Miniflare D1; local database on disk",
+    "outstanding": ""
+  },
+  "59": {
+    "id": 59,
+    "objective": "Storage failure and expired sign-in",
+    "procedure": "Make local queue writes fail. Expire sign-in during a queued write. The failed operation must never report saved.",
+    "expected": [
+      true,
+      "pending",
+      1,
+      0,
+      503
+    ],
+    "actual": [
+      true,
+      "pending",
+      1,
+      0,
+      503
+    ],
+    "status": "Passed",
+    "evidence": "Worker request handler and isolated Miniflare D1; local database on disk",
+    "outstanding": ""
+  },
+  "60": {
+    "id": 60,
+    "objective": "Isolated demonstration records",
+    "procedure": "Read the same fixture owner in the real-record namespace. Attempt a test-room backup import there.",
+    "expected": [
+      0,
+      422,
+      0
+    ],
+    "actual": [
+      0,
+      422,
+      0
+    ],
+    "status": "Passed",
+    "evidence": "Worker request handler and isolated Miniflare D1; local database on disk",
+    "outstanding": ""
+  }
+}
